@@ -116,14 +116,16 @@ PAGE = """<!doctype html>
 </header>
 <main class="layout">
   <article class="content">
-    <nav class="chapters">{chapter_links}</nav>
+    <nav class="chapters">{chapter_links}<a class="chapter-pdf" href="../pdf/{lang}.pdf">PDF ↓</a></nav>
     <h1>{title}</h1>
     <p class="lead">{subtitle}</p>
     {body}
   </article>
   <aside class="toc">
-    <p class="toc-title">{toc}</p>
-    {toc_html}
+    <div class="toc-scroll">
+      <p class="toc-title">{toc}</p>
+      {toc_html}
+    </div>
     <div class="toc-links">
       <a href="{repo}" rel="noopener">GitHub ↗</a>
       <a href="../pdf/{lang}.pdf">PDF ↓</a>

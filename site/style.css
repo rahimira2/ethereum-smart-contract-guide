@@ -150,6 +150,13 @@ a:hover { text-decoration: underline; }
   color: var(--accent);
   font-weight: 650;
 }
+.chapters .chapter-pdf {
+  margin-inline-start: auto;
+  color: var(--accent);
+  font-weight: 650;
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: var(--bg);
+}
 
 .content > h1 {
   font-size: clamp(30px, 4.4vw, 43px);
@@ -294,11 +301,19 @@ img, svg { max-width: 100%; height: auto; }
   position: sticky;
   top: 82px;
   align-self: start;
+  display: flex;
+  flex-direction: column;
   max-height: calc(100vh - 110px);
-  overflow-y: auto;
+  overflow: hidden;
   font-size: 13.5px;
   padding-inline-start: 18px;
   border-inline-start: 1px solid var(--border-soft);
+}
+
+.toc-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline-end: 6px;
 }
 
 .toc-title {
@@ -318,6 +333,7 @@ img, svg { max-width: 100%; height: auto; }
 
 .toc-links {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 6px;
   margin-top: 18px;
@@ -461,12 +477,14 @@ footer {
   .toc {
     position: static;
     max-height: none;
+    overflow: visible;
     order: 2;
     margin-top: 48px;
     padding: 20px 0 0;
     border-inline-start: 0;
     border-top: 1px solid var(--border-soft);
   }
+  .toc-scroll { overflow: visible; padding-inline-end: 0; }
   .brand { font-size: 13px; }
 }
 
