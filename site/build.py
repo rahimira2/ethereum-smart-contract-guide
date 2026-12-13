@@ -6,6 +6,7 @@ Only requires the `markdown` package.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 import shutil
 from pathlib import Path
@@ -105,7 +106,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{title} — {subtitle}">
 <title>{title} · ethereum-smart-contract-guide</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v={cssv}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
 <body>
@@ -215,7 +216,7 @@ INDEX = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reading Ethereum Smart Contracts — multilingual guide</title>
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={cssv}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
 <body class="landing">
@@ -281,7 +282,7 @@ DIAGRAMS_PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture diagrams · ethereum-smart-contract-guide</title>
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/style.css?v={cssv}">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
 </head>
 <body>
@@ -358,7 +359,7 @@ def make_markdown() -> markdown.Markdown:
         ],
         extension_configs={
             "toc": {
-                "toc_depth": "2-3",
+                "toc_depth": "2",
                 "slugify": slugify_unicode,
                 "permalink": False,
             }
@@ -417,6 +418,7 @@ def main() -> None:
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     shutil.copy2(ROOT / "site" / "style.css", OUT / "assets" / "style.css")
+    cssv = hashlib.sha256((ROOT / "site" / "style.css").read_bytes()).hexdigest()[:8]
 
     has_pdf = (ROOT / "pdf").exists() and any((ROOT / "pdf").glob("*.pdf"))
     if (ROOT / "pdf").exists():
@@ -438,7 +440,7 @@ def main() -> None:
             for file, alt, title, caption in DIAGRAMS
         )
         (OUT / "diagrams" / "index.html").write_text(
-            DIAGRAMS_PAGE.format(items=items, repo=REPO), encoding="utf-8"
+            DIAGRAMS_PAGE.format(items=items, repo=REPO, cssv=cssv), encoding="utf-8"
         )
 
     for lang in LANGS:
@@ -464,6 +466,7 @@ def main() -> None:
                 diagrams=lang["diagrams"],
                 all_langs=lang["all_langs"],
                 repo=REPO,
+                cssv=cssv,
             )
             (folder / chapter["slug"]).write_text(page, encoding="utf-8")
             print(f"built {lang['code']}/{chapter['slug']}")
@@ -496,7 +499,7 @@ def main() -> None:
         for lang in LANGS
     )
     (OUT / "index.html").write_text(
-        INDEX.format(cards=cards, repo=REPO), encoding="utf-8"
+        INDEX.format(cards=cards, repo=REPO, cssv=cssv), encoding="utf-8"
     )
     print("built index.html")
 
