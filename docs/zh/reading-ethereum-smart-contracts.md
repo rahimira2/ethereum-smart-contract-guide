@@ -805,6 +805,8 @@ cast implementation $PROXY
 | **Multicall** | 把多次调用聚合成一次 `eth_call` |
 | **Honeypot** | 允许买入但阻止卖出的代币 |
 
+> **下一章：** [以太坊标准合约](standard-contracts.md) —— ERC-20、NFT、金库、交易所、借贷、Safe 与 ENS，附已验证地址和每个标准的阅读清单。
+
 ---
 
 ## 14. 延伸阅读

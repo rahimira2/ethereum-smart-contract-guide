@@ -805,6 +805,8 @@ Before you interact with any contract:
 | **Multicall** | batching many calls into one `eth_call` |
 | **Honeypot** | token that allows buying but blocks selling |
 
+> **Next chapter:** [Ethereum's Standard Contracts](standard-contracts.md) — ERC-20, NFTs, vaults, DEXs, lending, Safe and ENS, with verified addresses and per-standard reading checklists.
+
 ---
 
 ## 14. Further reading
