@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+  <title id="title">eth_call versus transaction</title>
+  <desc id="desc">Reads execute on an RPC node without changing state; writes are signed, included in a block, and emit logs.</desc>
+  <rect width="900" height="480" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2328">Read vs. write: what actually happens</text>
+  <text x="40" y="72" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" fill="#57606a">Every friendly "read" is an eth_call. Every state change is a signed transaction.</text>
+
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0969da"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#bc4c00"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="96" width="390" height="46" rx="10" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="235" y="125" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#0969da">eth_call · read-only · free</text>
+
+  <rect x="40" y="158" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="235" y="189" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">dApp / wallet builds calldata</text>
+  <line x1="235" y1="210" x2="235" y2="228" stroke="#0969da" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="40" y="230" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="235" y="261" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">your RPC node executes locally</text>
+  <line x1="235" y1="282" x2="235" y2="300" stroke="#0969da" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="40" y="302" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="235" y="333" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">EVM state at block N</text>
+  <line x1="235" y1="354" x2="235" y2="372" stroke="#0969da" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+
+  <rect x="40" y="374" width="390" height="50" rx="8" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="235" y="405" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1a7f37">returns data · no state change</text>
+
+  <rect x="470" y="96" width="390" height="46" rx="10" fill="#fff1e5" stroke="#ffb77c"/>
+  <text x="665" y="125" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#bc4c00">transaction · write · costs gas</text>
+
+  <rect x="470" y="158" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="665" y="189" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">wallet signs and broadcasts</text>
+  <line x1="665" y1="210" x2="665" y2="228" stroke="#bc4c00" stroke-width="1.6" marker-end="url(#arrowOrange)"/>
+
+  <rect x="470" y="230" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="665" y="261" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">mempool → validator includes it</text>
+  <line x1="665" y1="282" x2="665" y2="300" stroke="#bc4c00" stroke-width="1.6" marker-end="url(#arrowOrange)"/>
+
+  <rect x="470" y="302" width="390" height="50" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="665" y="333" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">state changes forever at block N+1</text>
+  <line x1="665" y1="354" x2="665" y2="372" stroke="#bc4c00" stroke-width="1.6" marker-end="url(#arrowOrange)"/>
+
+  <rect x="470" y="374" width="390" height="50" rx="8" fill="#fff1e5" stroke="#ffb77c"/>
+  <text x="665" y="405" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" fill="#bc4c00">receipt + logs · irreversible</text>
+
+  <text x="450" y="456" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#57606a">Simulate every write with eth_call before you sign it.</text>
+</svg>

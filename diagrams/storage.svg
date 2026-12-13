@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="540" viewBox="0 0 900 540" role="img" aria-labelledby="title desc">
+  <title id="title">Solidity storage layout</title>
+  <desc id="desc">Slots are assigned in declaration order; mappings and arrays are addressed by keccak256 hashes.</desc>
+  <rect width="900" height="540" fill="#ffffff"/>
+  <text x="40" y="46" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="23" font-weight="700" fill="#1f2328">Storage layout: slots, packing and hashing</text>
+  <text x="40" y="72" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13.5" fill="#57606a">2²⁵⁶ slots of 32 bytes. The compiler assigns them in declaration order.</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="112" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#57606a">SLOT</text>
+
+  <rect x="130" y="90" width="330" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="146" y="112" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8c959f">0</text>
+  <text x="170" y="112" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">uint256</text>
+  <text x="230" y="112" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">a</text>
+  <rect x="138" y="120" width="314" height="18" rx="4" fill="#ddf4ff"/>
+  <text x="295" y="133" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="10" fill="#0969da">full 32-byte word</text>
+
+  <rect x="130" y="156" width="330" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="146" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8c959f">1</text>
+  <text x="170" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">address</text>
+  <text x="228" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">b</text>
+  <text x="252" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">+ uint8</text>
+  <text x="318" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">c</text>
+  <text x="342" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">+ bool</text>
+  <text x="392" y="178" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">d</text>
+  <rect x="138" y="186" width="140" height="18" rx="4" fill="#dafbe1"/>
+  <text x="208" y="199" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="10" fill="#1a7f37">b: 20 bytes</text>
+  <rect x="282" y="186" width="80" height="18" rx="4" fill="#dafbe1"/>
+  <text x="322" y="199" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="10" fill="#1a7f37">c: 1</text>
+  <rect x="366" y="186" width="86" height="18" rx="4" fill="#dafbe1"/>
+  <text x="409" y="199" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="10" fill="#1a7f37">d: 1</text>
+
+  <rect x="130" y="222" width="330" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="146" y="244" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8c959f">2</text>
+  <text x="170" y="244" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">uint256[]</text>
+  <text x="240" y="244" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1f2328">arr</text>
+  <text x="170" y="266" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">this slot stores the length; elements at keccak256(slot) + i</text>
+
+  <rect x="130" y="288" width="330" height="56" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="146" y="310" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#8c959f">3</text>
+  <text x="170" y="310" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" fill="#57606a">mapping(address =&gt; uint256)</text>
+  <text x="170" y="332" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">logical root only — nothing is stored at this slot</text>
+
+  <line x1="468" y1="316" x2="536" y2="316" stroke="#57606a" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <rect x="540" y="250" width="320" height="132" rx="10" fill="#f6f8fa" stroke="#0969da" stroke-width="1.4"/>
+  <text x="560" y="278" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0969da">derived key</text>
+  <text x="560" y="304" font-family="Consolas, Menlo, monospace" font-size="11" fill="#1f2328">keccak256(abi.encode(user, 3))</text>
+  <text x="560" y="330" font-family="Consolas, Menlo, monospace" font-size="11" fill="#1f2328">→ 0x9d5f…c2a1</text>
+  <text x="560" y="356" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#57606a">the value lives at this computed slot</text>
+
+  <rect x="540" y="398" width="320" height="70" rx="10" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="560" y="422" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#7d4e00">Never decode by guessing</text>
+  <text x="560" y="442" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#7d4e00">32 bytes can be a uint, two packed addresses,</text>
+  <text x="560" y="458" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="11" fill="#7d4e00">a string, or a length. Read the verified layout.</text>
+
+  <text x="450" y="512" text-anchor="middle" font-family="Segoe UI, -apple-system, Helvetica, Arial, sans-serif" font-size="12.5" font-style="italic" fill="#57606a">cast storage &lt;address&gt; &lt;slot&gt; · cast index address &lt;key&gt; &lt;slot&gt;</text>
+</svg>

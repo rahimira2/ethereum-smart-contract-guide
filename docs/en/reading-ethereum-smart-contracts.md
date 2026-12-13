@@ -13,6 +13,8 @@ This guide teaches you to read a contract from four different layers, from the m
 
 By the end you will be able to answer questions like *"does this token actually hold my balance?"*, *"which contract is really executing when I call this proxy?"*, and *"what does this transaction actually do?"* without trusting a website.
 
+<p align="center"><img src="../../diagrams/layers.svg" alt="Four layers of reading a contract: source code, ABI and calls, bytecode, state and logs" width="800"></p>
+
 ---
 
 ## Table of contents
@@ -83,6 +85,8 @@ That means:
 - If you do not, you can still read — by computing selectors yourself or by reading raw storage.
 
 ### 2.3 `eth_call` vs transactions
+
+<p align="center"><img src="../../diagrams/call-flow.svg" alt="eth_call reads without changing state; transactions change state permanently" width="800"></p>
 
 | | `eth_call` | transaction |
 |---|---|---|
@@ -409,6 +413,8 @@ contract Example {
 }
 ```
 
+<p align="center"><img src="../../diagrams/storage.svg" alt="Solidity storage slots, packing and keccak-derived mapping keys" width="800"></p>
+
 ### 6.2 Mappings and arrays
 
 There is no "lookup" in storage; the compiler hashes:
@@ -467,6 +473,8 @@ cast proof 0xCONTRACT <slot> --rpc-url $RPC
 ## 7. Upgradeable contracts and EIP-1967
 
 ### 7.1 The standard slots
+
+<p align="center"><img src="../../diagrams/proxy.svg" alt="Proxy delegates execution to an implementation while storage stays at the proxy address" width="800"></p>
 
 EIP-1967 defines fixed slots so tooling can find proxy internals without collision:
 

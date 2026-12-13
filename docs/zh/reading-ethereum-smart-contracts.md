@@ -13,6 +13,8 @@
 
 读完之后，你将能不依赖任何网站，回答这些问题：*"这个代币真的持有我的余额吗？"*、*"我调用这个代理时，真正执行的是哪个合约？"*、*"这笔交易到底做了什么？"*
 
+<p align="center"><img src="../../diagrams/layers.svg" alt="阅读合约的四个层次：源代码、ABI 与调用、字节码、状态与日志" width="800"></p>
+
 ---
 
 ## 目录
@@ -83,6 +85,8 @@ storage   mapping(slot => 32-byte word)   ← 大多数人从不查看的部分
 - 如果没有，你仍然可以读 —— 自己计算选择器，或直接读取原始存储。
 
 ### 2.3 `eth_call` 与交易
+
+<p align="center"><img src="../../diagrams/call-flow.svg" alt="eth_call 只读不改变状态；交易会永久改变状态" width="800"></p>
 
 | | `eth_call` | 交易 |
 |---|---|---|
@@ -409,6 +413,8 @@ contract Example {
 }
 ```
 
+<p align="center"><img src="../../diagrams/storage.svg" alt="Solidity 存储槽、打包与 keccak 派生的映射键" width="800"></p>
+
 ### 6.2 映射与数组
 
 存储中没有"查找"；编译器会做哈希：
@@ -467,6 +473,8 @@ cast proof 0xCONTRACT <slot> --rpc-url $RPC
 ## 7. 可升级合约与 EIP-1967
 
 ### 7.1 标准槽
+
+<p align="center"><img src="../../diagrams/proxy.svg" alt="代理将执行转发给实现，存储仍留在代理地址" width="800"></p>
 
 EIP-1967 定义了固定槽，让工具能在不发生冲突的情况下找到代理内部数据：
 

@@ -4,15 +4,28 @@ A complete, practical guide to **reading** Ethereum smart contracts — source c
 
 > Read the chain, not the website.
 
+**🌐 Live site:** <https://rahimira2.github.io/ethereum-smart-contract-guide/>
+
 ---
 
 ## Languages
 
-| Language | Article |
+| Language | Article | PDF |
+|---|---|---|
+| 🇬🇧 English | [docs/en/reading-ethereum-smart-contracts.md](docs/en/reading-ethereum-smart-contracts.md) | [pdf/en.pdf](pdf/en.pdf) |
+| 🇮🇷 فارسی | [docs/fa/reading-ethereum-smart-contracts.md](docs/fa/reading-ethereum-smart-contracts.md) | [pdf/fa.pdf](pdf/fa.pdf) |
+| 🇨🇳 中文 | [docs/zh/reading-ethereum-smart-contracts.md](docs/zh/reading-ethereum-smart-contracts.md) | [pdf/zh.pdf](pdf/zh.pdf) |
+
+---
+
+## Diagrams
+
+| Diagram | Shows |
 |---|---|
-| 🇬🇧 English | [docs/en/reading-ethereum-smart-contracts.md](docs/en/reading-ethereum-smart-contracts.md) |
-| 🇮🇷 فارسی | [docs/fa/reading-ethereum-smart-contracts.md](docs/fa/reading-ethereum-smart-contracts.md) |
-| 🇨🇳 中文 | [docs/zh/reading-ethereum-smart-contracts.md](docs/zh/reading-ethereum-smart-contracts.md) |
+| [![Four layers](diagrams/layers.svg)](diagrams/layers.svg) | The four reading layers |
+| [proxy.svg](diagrams/proxy.svg) | Proxy architecture and where state lives |
+| [storage.svg](diagrams/storage.svg) | Storage slots, packing and mapping keys |
+| [call-flow.svg](diagrams/call-flow.svg) | `eth_call` vs a transaction |
 
 ---
 
@@ -65,6 +78,17 @@ Runnable snippets live in [`examples/`](examples/).
 | EIP-1967 implementation slot | `0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc` |
 | ERC-20 `Transfer` topic | `0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef` |
 | Read-only execution | `eth_call` |
+
+---
+
+## Local build
+
+```bash
+pip install markdown
+python site/build.py        # outputs the site to site/_out
+```
+
+The GitHub Actions workflow in [`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds the site and deploys it to GitHub Pages on every push to `main`. PDFs are generated from the same HTML with a headless browser and committed under [`pdf/`](pdf/).
 
 ---
 
