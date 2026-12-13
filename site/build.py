@@ -121,20 +121,15 @@ PAGE = """<!doctype html>
     <p class="lead">{subtitle}</p>
     {body}
   </article>
-  <aside class="toc">
+  <aside class="toc" aria-label="{toc}">
     <div class="toc-scroll">
       <p class="toc-title">{toc}</p>
       {toc_html}
     </div>
-    <div class="toc-links">
-      <a href="{repo}" rel="noopener">GitHub ↗</a>
-      <a href="../pdf/{lang}.pdf">PDF ↓</a>
-      <a href="../diagrams/layers.svg">{diagrams} ↗</a>
-    </div>
   </aside>
 </main>
 <footer>
-  <span>MIT · <a href="{repo}" rel="noopener">source</a></span>
+  <span>MIT · <a href="{repo}" rel="noopener">GitHub ↗</a> · <a href="../pdf/{lang}.pdf">PDF ↓</a> · <a href="../diagrams/">{diagrams} ↗</a></span>
   <span>{lang_name} · <a href="../index.html">{all_langs}</a></span>
 </footer>
 <script>
@@ -147,6 +142,54 @@ PAGE = """<!doctype html>
     root.setAttribute("data-theme", next);
     localStorage.setItem("theme", next);
   }});
+}})();
+</script>
+<script>
+(function () {{
+  var box = document.querySelector(".toc-scroll");
+  if (!box) return;
+  var toc = box.parentNode;
+  var links = [].slice.call(box.querySelectorAll('a[href^="#"]'));
+  var heads = [].slice.call(document.querySelectorAll(".content h2[id], .content h3[id]"));
+  if (!links.length || !heads.length) return;
+  var byHash = {{}};
+  links.forEach(function (a) {{ byHash[a.getAttribute("href")] = a; }});
+  var active = null;
+  function clampScroll() {{
+    toc.classList.toggle(
+      "is-scrollable",
+      box.scrollHeight > box.clientHeight + 4
+    );
+    toc.classList.toggle(
+      "at-bottom",
+      box.scrollTop + box.clientHeight >= box.scrollHeight - 4
+    );
+  }}
+  function spy() {{
+    var current = heads[0];
+    for (var i = 0; i < heads.length; i++) {{
+      if (heads[i].getBoundingClientRect().top <= 116) current = heads[i];
+    }}
+    var link = byHash["#" + current.id];
+    if (link && link !== active) {{
+      if (active) active.classList.remove("active");
+      link.classList.add("active");
+      active = link;
+      var top =
+        link.getBoundingClientRect().top -
+        box.getBoundingClientRect().top +
+        box.scrollTop;
+      var smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+      box.scrollTo({{ top: Math.max(0, top - box.clientHeight / 2), behavior: smooth }});
+    }}
+    clampScroll();
+  }}
+  box.addEventListener("scroll", clampScroll, {{ passive: true }});
+  window.addEventListener("scroll", spy, {{ passive: true }});
+  window.addEventListener("resize", spy);
+  spy();
 }})();
 </script>
 </body>
