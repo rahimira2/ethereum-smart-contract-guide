@@ -107,6 +107,8 @@ a:hover { text-decoration: underline; }
 }
 .theme:hover { background: var(--bg-soft); color: var(--fg); }
 
+.landing .theme { margin-inline-start: auto; }
+
 /* ---------- layout ---------- */
 
 .layout {
