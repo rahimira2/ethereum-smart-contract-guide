@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mahdi Rahimi — Curriculum Vitae</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --ink:#0F1826;
+    --ink-soft:#1B2739;
+    --body:#3B4859;
+    --muted:#6E7B8C;
+    --line:#E1E6EC;
+    --accent:#0F766E;
+    --accent-l:#6FD3C4;
+    --side:#0F1826;
+    --side-text:#C2CBD7;
+    --side-muted:#7E8C9F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    font-family:'Inter','Segoe UI',sans-serif;
+    font-size:9.6pt;line-height:1.58;color:var(--body);
+    background:#E8EBEF;padding:10mm 0;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:210mm;height:297mm;background:#fff;position:relative;
+    display:flex;overflow:hidden;margin:0 auto 10mm;
+    box-shadow:0 6px 26px rgba(15,24,38,.16);
+  }
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff;padding:0}
+    .page{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+    .page:last-of-type{page-break-after:auto;break-after:auto}
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .side{
+    width:66mm;flex:0 0 66mm;background:var(--side);color:var(--side-text);
+    padding:15mm 8.5mm 12mm;display:flex;flex-direction:column;
+    position:relative;
+  }
+  .side::after{
+    content:"";position:absolute;top:0;right:0;width:1.2mm;height:100%;
+    background:linear-gradient(180deg,#0F766E 0%,#0F766E 38%,rgba(15,118,110,0) 92%);
+    opacity:.55;
+  }
+  .brand .eyebrow{
+    font-size:6.6pt;letter-spacing:2.4px;text-transform:uppercase;
+    color:var(--side-muted);font-weight:500;margin-bottom:5mm;
+  }
+  .brand h1{
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:23.5pt;
+    line-height:1.04;letter-spacing:.01em;color:#fff;text-transform:uppercase;
+  }
+  .brand .rule{
+    width:12mm;height:2px;background:var(--accent-l);margin:4.5mm 0 3.5mm;border-radius:2px;
+  }
+  .brand .role{
+    font-size:7pt;line-height:1.75;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--accent-l);font-weight:500;
+  }
+
+  .side-sec{margin-top:9mm}
+  .side-sec h2{
+    font-size:6.6pt;letter-spacing:2px;text-transform:uppercase;font-weight:600;
+    color:var(--side-muted);margin-bottom:3.2mm;display:flex;align-items:center;gap:2.5mm;
+  }
+  .side-sec h2::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+
+  .contact{list-style:none;display:flex;flex-direction:column;gap:2.6mm}
+  .contact li{display:flex;gap:2.6mm;align-items:flex-start;font-size:7.6pt;line-height:1.45;overflow-wrap:anywhere}
+  .contact svg{flex:0 0 10px;width:10px;height:10px;margin-top:1.4px;color:#5F8F89}
+  .contact a{color:var(--side-text);text-decoration:none}
+
+  .edu h3{font-size:8.2pt;font-weight:600;color:#fff;line-height:1.35;margin-bottom:1.4mm}
+  .edu .deg{font-size:7.6pt;color:var(--side-text);line-height:1.45}
+  .edu .meta{font-size:7pt;color:var(--side-muted);margin-top:1.2mm;letter-spacing:.2px}
+
+  .strengths{list-style:none;display:flex;flex-direction:column;gap:1.9mm}
+  .strengths li{font-size:7.6pt;line-height:1.4;color:var(--side-text);padding-left:4.4mm;position:relative}
+  .strengths li::before{
+    content:"";position:absolute;left:0;top:.52em;width:3px;height:3px;
+    background:var(--accent-l);border-radius:50%;opacity:.85;
+  }
+
+  .langs{list-style:none}
+  .langs li{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:7.6pt;padding:1.9mm 0;border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .langs li:last-child{border-bottom:none}
+  .langs .lv{font-size:6.9pt;color:var(--side-muted);letter-spacing:.4px}
+
+  .skill-group{margin-bottom:4.2mm}
+  .skill-group:last-child{margin-bottom:0}
+  .skill-group .lbl{
+    font-size:6.8pt;letter-spacing:1.3px;text-transform:uppercase;
+    color:var(--accent-l);font-weight:600;margin-bottom:1.2mm;
+  }
+  .skill-group .val{font-size:7.6pt;line-height:1.5;color:var(--side-text)}
+
+  .side-foot{
+    margin-top:auto;padding-top:6mm;font-size:6.6pt;letter-spacing:.8px;
+    color:#5D6A7C;text-transform:uppercase;
+  }
+
+  /* ---------- MAIN ---------- */
+  .main{flex:1;padding:12.5mm 13mm 11mm 12mm;display:flex;flex-direction:column}
+  .main-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:3.5mm;border-bottom:1.6px solid var(--ink);margin-bottom:6.5mm;
+  }
+  .main-head .lbl{
+    font-family:'Manrope',sans-serif;font-size:7.6pt;font-weight:800;
+    letter-spacing:2.4px;text-transform:uppercase;color:var(--ink);
+  }
+  .main-head .lbl i{color:var(--accent);font-style:normal}
+  .main-head .pg{font-size:7pt;letter-spacing:1.6px;color:var(--muted)}
+  .main-head .pg b{color:var(--accent);font-weight:700}
+
+  h2.sec{
+    display:flex;align-items:center;gap:2.4mm;
+    font-size:8pt;font-weight:700;letter-spacing:1.9px;text-transform:uppercase;
+    color:var(--ink);margin:0 0 3.6mm;
+  }
+  h2.sec::before{content:"";width:5px;height:5px;background:var(--accent);border-radius:1px;flex:0 0 5px}
+  h2.sec::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .block{margin-bottom:6.2mm}
+  .block:last-of-type{margin-bottom:0}
+
+  p.lede{font-size:9.7pt;line-height:1.64;color:var(--body);text-align:left}
+  p.lede strong{color:var(--ink);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:5mm;border-top:1px solid var(--line);padding-top:4mm}
+  .stat{padding-right:4mm;border-right:1px solid var(--line)}
+  .stat:nth-child(2){padding-left:4mm}
+  .stat:last-child{border-right:none;padding-left:4mm}
+  .stat .n{
+    font-family:'Manrope',sans-serif;font-weight:800;font-size:15pt;line-height:1;
+    color:var(--ink);letter-spacing:-.02em;
+  }
+  .stat .n em{font-style:normal;color:var(--accent);font-size:8.5pt;vertical-align:super;margin-left:.6mm;letter-spacing:0}
+  .stat .t{font-size:7.2pt;line-height:1.42;color:var(--muted);margin-top:1.8mm;letter-spacing:.1px}
+
+  .entry{margin-bottom:5.6mm}
+  .entry:last-child{margin-bottom:0}
+  .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-bottom:1mm}
+  .entry h3{font-size:10.3pt;font-weight:600;color:var(--ink);line-height:1.35;letter-spacing:-.1px}
+  .entry .org{font-size:8.7pt;color:var(--accent);font-weight:500;margin-top:.6mm}
+  .entry .when{
+    font-size:7.4pt;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);
+    white-space:nowrap;padding-top:1mm;font-weight:500;
+  }
+
+  ul.bullets{list-style:none;margin-top:2.6mm}
+  ul.bullets li{position:relative;padding-left:4.6mm;font-size:9.1pt;line-height:1.56;margin-bottom:1.5mm}
+  ul.bullets li:last-child{margin-bottom:0}
+  ul.bullets li::before{
+    content:"";position:absolute;left:.4mm;top:.64em;width:3px;height:3px;
+    background:#9BA8B9;border-radius:50%;
+  }
+  ul.bullets li b{color:var(--ink);font-weight:600}
+
+  .proj-title{display:flex;align-items:baseline;gap:2mm;flex-wrap:wrap}
+  .tag{
+    font-size:6.6pt;letter-spacing:1px;text-transform:uppercase;font-weight:600;
+    color:var(--accent);background:#EDF6F4;border:1px solid #D6EBE7;
+    padding:.5mm 1.8mm;border-radius:2px;white-space:nowrap;
+  }
+  .proj-link{font-size:8pt;color:var(--muted);margin-top:1.4mm;display:flex;align-items:center;gap:1.8mm}
+  .proj-link svg{width:9px;height:9px;color:var(--accent);flex:0 0 9px}
+  .proj-link span{color:var(--ink-soft);font-weight:500}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:5mm 6mm}
+  .icard h3{font-size:8.7pt;font-weight:600;color:var(--ink);margin-bottom:1.4mm;display:flex;align-items:center;gap:1.8mm}
+  .icard h3::before{content:"";width:3px;height:9px;background:var(--accent);border-radius:1px;opacity:.75}
+  .icard p{font-size:8.5pt;line-height:1.55;color:var(--body)}
+
+  .callout{background:#F4F7F9;border-left:2.4px solid var(--accent);padding:4.2mm 5.5mm;border-radius:0 3px 3px 0}
+  .callout p{font-size:8.9pt;line-height:1.6;color:var(--body)}
+  .callout b{color:var(--ink);font-weight:600}
+
+  .linkrow{
+    display:flex;justify-content:space-between;align-items:baseline;gap:5mm;
+    padding:2.1mm 0;border-bottom:1px solid var(--line);
+    text-decoration:none;color:inherit;
+  }
+  .linkrow:first-child{padding-top:0}
+  .linkrow:last-child{border-bottom:none;padding-bottom:0}
+  .linkrow .k{font-size:8.6pt;color:var(--ink);font-weight:500}
+  .linkrow .v{font-size:8pt;color:var(--muted);display:flex;align-items:center;gap:1.8mm}
+  .linkrow .v svg{width:9px;height:9px;color:var(--accent);flex:0 0 9px}
+
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+  .fact .k{
+    font-size:6.8pt;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin-bottom:1.2mm;
+  }
+  .fact .v{font-size:8.4pt;line-height:1.45;color:var(--body)}
+
+  .foot{
+    margin-top:auto;padding-top:5mm;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:6.8pt;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);
+  }
+  .foot span{display:flex;align-items:center;gap:1.8mm}
+  .foot svg{width:8px;height:8px;color:var(--accent);flex:0 0 8px}
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="eyebrow">Curriculum Vitae</div>
+      <h1>Mahdi<br>Rahimi</h1>
+      <div class="rule"></div>
+      <div class="role">Computer Engineering Student<br>Blockchain Researcher</div>
+    </div>
+
+    <div class="side-sec">
+      <h2>Contact</h2>
+      <ul class="contact">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+          <a href="mailto:rezahomeing@gmail.com">rezahomeing@gmail.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>Birjand, Iran</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86 0 1.34-.01 2.42-.01 2.75 0 .27.18.58.69.48A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10Z"/></svg>
+          <a href="https://github.com/rahimira2">github.com/rahimira2</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5.5a2.19 2.19 0 1 1-4.38 0 2.19 2.19 0 0 1 4.38 0ZM2.8 9.2h3.9V21H2.8V9.2Zm6.35 0h3.74v1.61h.05c.52-.94 1.8-1.93 3.7-1.93 3.96 0 4.69 2.47 4.69 5.68V21h-3.9v-5.7c0-1.36-.03-3.11-1.94-3.11-1.95 0-2.24 1.45-2.24 2.99V21h-3.9V9.2Z"/></svg>
+          <a href="https://www.linkedin.com/in/mahdi-rahimi-7a1a12455">linkedin.com/in/mahdi-rahimi-7a1a12455</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="side-sec">
+      <h2>Education</h2>
+      <div class="edu">
+        <h3>Islamic Azad University</h3>
+        <div class="deg">BSc, Computer Engineering</div>
+        <div class="meta">Undergraduate · In progress</div>
+      </div>
+    </div>
+
+    <div class="side-sec">
+      <h2>Key Strengths</h2>
+      <ul class="strengths">
+        <li>Six years of industry delivery</li>
+        <li>End-to-end web project coordination</li>
+        <li>Technical writing &amp; documentation</li>
+        <li>Independent technology research</li>
+        <li>Client requirements analysis</li>
+      </ul>
+    </div>
+
+    <div class="side-sec">
+      <h2>Languages</h2>
+      <ul class="langs">
+        <li><span>Persian</span><span class="lv">Native</span></li>
+        <li><span>English</span><span class="lv">Intermediate</span></li>
+        <li><span>German</span><span class="lv">Elementary</span></li>
+      </ul>
+    </div>
+
+    <div class="side-foot">Open to international study</div>
+  </aside>
+
+  <main class="main">
+    <div class="main-head">
+      <div class="lbl">Mahdi Rahimi</div>
+      <div class="pg"><b>01</b> / 02</div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Professional Profile</h2>
+      <p class="lede">
+        Computer engineering student with <strong>six years of professional experience</strong> in web design and
+        digital technology, pairing hands-on delivery work with independent research in
+        <strong>blockchain, Ethereum and artificial intelligence</strong>. Takes client websites from concept to
+        launch — design, HTML/CSS/JavaScript and WordPress, plus project coordination — with programming practice in
+        Python, C and C++. <strong>Interested in programming and research</strong>, and now seeking an international
+        academic place with scholarship support to research secure, intelligent digital systems.
+      </p>
+      <div class="stats">
+        <div class="stat">
+          <div class="n">06<em>yrs</em></div>
+          <div class="t">Professional experience in web &amp; digital services</div>
+        </div>
+        <div class="stat">
+          <div class="n">03<em>lang</em></div>
+          <div class="t">Languages the guide is published in</div>
+        </div>
+        <div class="stat">
+          <div class="n">04<em>std</em></div>
+          <div class="t">Ethereum token standards analysed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Professional Experience</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <h3>Web Design Specialist &amp; Project Coordinator</h3>
+            <div class="org">Click — Web Design Company</div>
+          </div>
+          <div class="when">6 Years</div>
+        </div>
+        <ul class="bullets">
+          <li>Delivered design and production for a <b>diverse portfolio of client websites</b>, from initial concept and layout through to launch.</li>
+          <li>Coordinated web design projects end to end — requirements gathering, task planning, timeline tracking and delivery.</li>
+          <li>Worked directly with clients to translate business needs into functional, user-focused website structures.</li>
+          <li>Built and maintained sites using <b>HTML, CSS, JavaScript and WordPress</b>.</li>
+          <li>Supported digital product delivery and technology-oriented workflows across concurrent projects.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Research &amp; Technical Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="proj-title">
+              <h3>Ethereum Smart Contract Guide</h3>
+            </div>
+            <div class="org">Independent research &amp; technical documentation</div>
+          </div>
+          <div class="when">Open Source</div>
+        </div>
+        <div class="proj-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>
+          <span>github.com/rahimira2/ethereum-smart-contract-guide</span>
+        </div>
+        <ul class="bullets">
+          <li>A technical educational resource that explains how Ethereum smart contracts actually work <b>beyond their user interfaces</b>.</li>
+          <li>Source-level contract analysis, plus ABI, calldata, bytecode and blockchain storage concepts.</li>
+          <li>Covers ERC-20, ERC-721, ERC-1155 and ERC-4626 standards, upgradeable contracts and proxy architectures.</li>
+          <li>Original architecture diagrams and practical examples built with Ethereum development and inspection tools.</li>
+          <li>Published in <b>Persian, English and Chinese</b> as web and PDF editions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+        rezahomeing@gmail.com
+      </span>
+      <span>Mahdi Rahimi · CV</span>
+    </div>
+  </main>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+
+  <aside class="side">
+    <div class="brand">
+      <div class="eyebrow">Technical Profile</div>
+      <h1>Skills<br>&amp; Tools</h1>
+      <div class="rule"></div>
+      <div class="role">Research interests<br>&amp; specialisation</div>
+    </div>
+
+    <div class="side-sec" style="margin-top:8mm">
+      <h2>Web &amp; Design</h2>
+      <div class="skill-group">
+        <div class="val">HTML · CSS · JavaScript · WordPress · Website Design</div>
+      </div>
+
+
+      <h2>Blockchain</h2>
+      <div class="skill-group">
+        <div class="val">Ethereum · Smart Contract Concepts · Blockchain Architecture · Token Standards</div>
+      </div>
+
+      <h2>Artificial Intelligence</h2>
+      <div class="skill-group">
+        <div class="val">AI-Powered Applications · Multi-Agent Systems · API Integration</div>
+      </div>
+
+      <h2>Professional</h2>
+      <div class="skill-group">
+        <div class="val">Project Coordination · Technical Documentation · Digital Product Delivery · Problem Solving · Independent Learning</div>
+      </div>
+
+      <h2>Tooling</h2>
+      <div class="skill-group">
+        <div class="val">Ethereum Development &amp; Inspection Tools · Git &amp; GitHub · WordPress · AI APIs</div>
+      </div>
+    </div>
+
+    <div class="side-foot">github.com/rahimira2</div>
+  </aside>
+
+  <main class="main">
+    <div class="main-head">
+      <div class="lbl">Mahdi Rahimi <i>·</i> Research &amp; Projects</div>
+      <div class="pg"><b>02</b> / 02</div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Research &amp; Technical Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div>
+            <div class="proj-title">
+              <h3>Ethereum Research Studies</h3>
+              <span class="tag">Ongoing</span>
+            </div>
+            <div class="org">Independent research — blockchain technology</div>
+          </div>
+          <div class="when">Research</div>
+        </div>
+        <ul class="bullets">
+          <li>Ongoing study of Ethereum protocol architecture, consensus mechanisms and smart contract security.</li>
+          <li>Tracking of emerging token and contract standards and their impact on decentralised applications.</li>
+          <li>Reading contract source code to identify common design patterns and vulnerability classes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Research &amp; Academic Interests</h2>
+      <div class="grid2">
+        <div class="icard">
+          <h3>Blockchain &amp; Ethereum</h3>
+          <p>Smart contract architecture, Solidity ecosystems, token standards, proxy patterns and decentralised application design.</p>
+        </div>
+        <div class="icard">
+          <h3>Artificial Intelligence</h3>
+          <p>AI-powered digital solutions, multi-agent systems, intelligent workflows and model/API integration.</p>
+        </div>
+        <div class="icard">
+          <h3>Cybersecurity &amp; IT Systems</h3>
+          <p>Network and infrastructure security, information security fundamentals, system administration.</p>
+        </div>
+        <div class="icard">
+          <h3>Data Analytics &amp; Optimisation</h3>
+          <p>Statistical concepts, data-driven problem solving and technical/operational optimisation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Objective</h2>
+      <div class="callout">
+        <p>
+          Motivated by a strong interest in <b>programming and research</b>, and seeking
+          <b>scholarship-supported academic opportunities</b> in computer science, computer engineering,
+          blockchain technology and artificial intelligence — in an international environment that values research,
+          interdisciplinary collaboration and practical innovation. Long-term aim: to contribute to reliable, secure
+          and intelligent digital systems through research and continuous academic development.
+        </p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Portfolio &amp; Publications</h2>
+      <a class="linkrow" href="https://github.com/rahimira2">
+        <span class="k">GitHub profile</span>
+        <span class="v">github.com/rahimira2
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+      <a class="linkrow" href="https://github.com/rahimira2/ethereum-smart-contract-guide">
+        <span class="k">Featured project — Ethereum Smart Contract Guide</span>
+        <span class="v">open source
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </span>
+      </a>
+    </div>
+
+    <div class="block">
+      <h2 class="sec">Additional Information</h2>
+      <div class="facts">
+        <div class="fact">
+          <div class="k">Availability</div>
+          <div class="v">Open to international study programmes and research collaboration.</div>
+        </div>
+        <div class="fact">
+          <div class="k">Mobility</div>
+          <div class="v">Willing to relocate for study and research.</div>
+        </div>
+        <div class="fact">
+          <div class="k">References</div>
+          <div class="v">Available on request.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+        rezahomeing@gmail.com
+      </span>
+      <span>Portfolio · github.com/rahimira2</span>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>
